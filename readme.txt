@@ -1,0 +1,53 @@
+=== Easy HTTP 103 ===
+Contributors: icurdinj
+Tags: performance
+Requires at least: 6.8
+Tested up to: 6.9
+Requires PHP: 7.4
+Stable tag: 1.0.1
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Website: https://http-103.com/
+
+Improves the speed of your site by sending HTTP 103 Early Hints header.
+
+== Description ==
+If you want to enable your WordPress site to send HTTP 103 Early Hints header, you can do so by installing this plugin.
+
+It will:
+1. Check if the server supports HTTP 103 Early Hints.
+2. If it does, the plugin will scan your site and prepare everything needed to send the header.
+
+Right now, this plugin only supports recent versions of Apache web server - 2.4.58 and newer. We are working on
+supporting other web servers (Nginx and FrankenPHP are on our roadmap for the near future).
+
+Also, your site needs to be served over HTTP/2 protocol. (If it's not, the browsers would ignore the header.)
+
+== License ==
+This plugin is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 of the License, or
+(at your option) any later version.
+
+This plugin is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this plugin. If not, see <https://www.gnu.org/licenses/>.
+
+== Frequently Asked Questions ==
+
+= What about support for web servers other than Apache? =
+
+We are working on it.
+
+= Does this plugin work on WP versions older than 6.8? =
+
+It might, but we haven't tested them yet.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release.
