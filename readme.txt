@@ -4,7 +4,7 @@ Tags: performance
 Requires at least: 6.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://http-103.com/
@@ -45,9 +45,15 @@ We are working on it.
 
 = Does this plugin work on WP versions older than 6.8? =
 
-It might, but we haven't tested them yet.
+It might, but we haven't tested them (yet).
 
 == Changelog ==
 
 = 1.0.0 =
 * Initial release.
+
+= 1.0.1 =
+* Slight improvements to the plugin's code from the wordpress.org review process.
+
+= 1.0.2 =
+* Fixed a problem when regenerating .htaccess file.
