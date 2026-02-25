@@ -1,4 +1,9 @@
 <?php
+/**
+ * Unknown problem.
+ *
+ * @package HTTP 103
+ */
 
 namespace HTTP103\ProblemSolver;
 

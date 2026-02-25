@@ -1,4 +1,9 @@
 <?php
+/**
+ * Describes Apache server.
+ *
+ * @package HTTP 103
+ */
 
 namespace HTTP103\Server;
 
@@ -28,8 +33,8 @@ class Apache implements ServerInterface {
 	 * @param string $server $_SERVER['SERVER_SOFTWARE'] contents.
 	 * @param string $protocol $_SERVER['SERVER_PROTOCOL'] contents.
 	 */
-	public function __construct( string $server='', string $protocol='' ) {
-		$this->server = $server;
+	public function __construct( string $server = '', string $protocol = '' ) {
+		$this->server   = $server;
 		$this->protocol = $protocol;
 	}
 
@@ -50,18 +55,22 @@ class Apache implements ServerInterface {
 		}
 
 		// On many productions servers, the Apache version is not exposed in $_SERVER. Try to get it from the command
-		// line.
-		$commands = [
+		// line if shell_exec is available.
+		if ( ! $this->is_shell_exec_available() ) {
+			return '';
+		}
+
+		$commands = array(
 			'apache2ctl -v',
 			'apachectl -v',
 			'httpd -v',
 			'apache2 -v',
-		];
+		);
 
 		foreach ( $commands as $cmd ) {
-			// Suppress errors in case shell_exec is disabled or command isn't available.
-			$output = @shell_exec( $cmd . ' 2>&1' );
-			if ( ! is_string( $output ) || $output === '' ) {
+			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
+			$output = shell_exec( $cmd . ' 2>&1' );
+			if ( ! is_string( $output ) || '' === $output ) {
 				continue;
 			}
 
@@ -69,7 +78,7 @@ class Apache implements ServerInterface {
 			if ( preg_match( '/Apache\/(\d+\.\d+\.\d+)/', $output, $m ) ) {
 				return $m[1];
 			}
-			// Some builds report fewer components, e.g. Apache/2.4
+			// Some builds report fewer components, e.g. Apache/2.4.
 			if ( preg_match( '/Apache\/(\d+\.\d+)/', $output, $m ) ) {
 				return $m[1];
 			}
@@ -98,7 +107,7 @@ class Apache implements ServerInterface {
 	public function is_version_good(): ?bool {
 		$version = $this->get_version();
 
-		if ( $version === '' ) {
+		if ( '' === $version ) {
 			return null;
 		}
 
@@ -126,5 +135,25 @@ class Apache implements ServerInterface {
 	 */
 	public function is_good_protocol(): bool {
 		return $this->get_protocol() === 'HTTP/2.0';
+	}
+
+	/**
+	 * Is shell_exec available?
+	 *
+	 * @return bool
+	 */
+	private function is_shell_exec_available(): bool {
+		if ( ! function_exists( 'shell_exec' ) ) {
+			return false;
+		}
+
+		$disabled = ini_get( 'disable_functions' );
+		if ( $disabled ) {
+			$disabled = explode( ',', $disabled );
+			$disabled = array_map( 'trim', $disabled );
+			return ! in_array( 'shell_exec', $disabled, true );
+		}
+
+		return true;
 	}
 }

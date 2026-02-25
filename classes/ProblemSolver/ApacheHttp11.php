@@ -1,4 +1,9 @@
 <?php
+/**
+ * Problem solved for Apache & HTTP 1.1.
+ *
+ * @package HTTP 103
+ */
 
 namespace HTTP103\ProblemSolver;
 

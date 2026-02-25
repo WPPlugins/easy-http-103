@@ -1,4 +1,9 @@
 <?php
+/**
+ * Returns the right server class, based on giver $_SERVER.
+ *
+ * @package http-103
+ */
 
 namespace HTTP103\Server;
 

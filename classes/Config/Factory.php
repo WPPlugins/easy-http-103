@@ -1,4 +1,10 @@
 <?php
+/**
+ * Config factory.
+ *
+ * @package HTTP 103
+ */
+
 namespace HTTP103\Config;
 
 /**
@@ -6,10 +12,21 @@ namespace HTTP103\Config;
  */
 class Factory {
 	/**
-	 * Load & get config config.
+	 * Load & get config object.
 	 */
 	public static function get(): DTO {
-		return get_option( 'http_103_config', new DTO() );
+		$dto    = new DTO();
+		$config = get_option( 'http_103_config', $dto );
+
+		// In case the stored data is incomplete, fill missing properties with defaults.
+		// E.g.: new properties added in an update.
+		foreach ( $dto as $property => $value ) {
+			if ( ! property_exists( $config, $property ) ) {
+				$config->$property = $value;
+			}
+		}
+
+		return $config;
 	}
 
 	/**

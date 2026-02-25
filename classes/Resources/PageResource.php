@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class describing a page resource.
+ *
+ * @package http-103
+ */
 
 namespace HTTP103\Resources;
 

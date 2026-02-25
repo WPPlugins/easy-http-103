@@ -1,4 +1,9 @@
 <?php
+/**
+ * Perhaps EarlyHints are not enabled.
+ *
+ * @package HTTP 103
+ */
 
 namespace HTTP103\ProblemSolver\Enabled;
 

@@ -5,7 +5,11 @@
  * @package http-103
  * @var HTTP103\Admin\Page $this
  */
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <div class="wrap http103-admin-page">
 	<style>
@@ -287,6 +291,20 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 				?>
 			</p>
 			<p><?php esc_html_e( 'Write to .htaccess successful!', 'easy-http-103' ); ?></p>
+		</div>
+	<?php endif; ?>
+
+	<!-- .htaccess needs to be regenerated notice -->
+	<?php if ( $this->config->htaccess_needs_regeneration ) : ?>
+		<div class="notice notice-warning is-dismissible">
+			<p>
+				<?php
+				esc_html_e(
+					'There are new pages on the site, and .htaccess needs to be regenerated.',
+					'easy-http-103'
+				);
+				?>
+			</p>
 		</div>
 	<?php endif; ?>
 </div>

@@ -16,7 +16,7 @@ class PageResources implements HasURL {
 	 *
 	 * @var PageResource[] $resources
 	 */
-	protected array $resources = [];
+	protected array $resources = array();
 
 	/**
 	 * URL of the page that contains these resources.

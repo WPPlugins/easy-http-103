@@ -1,4 +1,9 @@
 <?php
+/**
+ * Old version of CURL.
+ *
+ * @package HTTP 103
+ */
 
 namespace HTTP103\ProblemSolver\Enabled;
 

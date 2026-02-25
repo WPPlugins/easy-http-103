@@ -34,10 +34,24 @@ class Main {
 	private ?Writer $writer = null;
 
 	/**
+	 * Server instance.
+	 *
 	 * @var ServerInterface $server
 	 */
 	private ServerInterface $server;
+
+	/**
+	 * Crawler instance.
+	 *
+	 * @var Crawler|null
+	 */
 	private ?Crawler $crawler;
+
+	/**
+	 * .htaccess generator instance.
+	 *
+	 * @var Generator|null
+	 */
 	private ?Generator $generator;
 
 	/**
@@ -53,12 +67,42 @@ class Main {
 	public function init() {
 		$this->config = Config\Factory::get();
 		$metrics      = new Metrics( $this->config );
+		$this->server = ServerFactory::create(
+			isset( $_SERVER['SERVER_SOFTWARE'] )
+				? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) )
+				: '',
+			isset( $_SERVER['SERVER_PROTOCOL'] )
+				? sanitize_text_field( wp_unslash( $_SERVER['SERVER_PROTOCOL'] ) )
+				: ''
+		);
 
 		if ( $this->config->collect_metrics ) {
 			add_action( 'wp_ajax_easy_http_103_log_performance_metric', array( $metrics, 'handle_ajax' ) );
 			add_action(
 				'wp_ajax_nopriv_easy_http_103_log_performance_metric',
 				array( $metrics, 'handle_ajax' )
+			);
+		}
+
+		// Any kind of request that publishes posts.
+		if (
+			$this->server->get_name() === Apache::NAME
+			&& $this->config->enabled
+			&& $this->config->htaccess_generated
+		) {
+			add_action(
+				'transition_post_status',
+				function ( $new_status, $old_status, $post ): void {
+					if (
+						'publish' === $new_status
+						&& 'publish' !== $old_status
+					) {
+						$this->config->htaccess_needs_regeneration = true;
+						Config\Factory::save( $this->config );
+					}
+				},
+				10,
+				3
 			);
 		}
 
@@ -81,16 +125,8 @@ class Main {
 			array( $this, 'filter_plugin_action_links' )
 		);
 
-		$this->server = ServerFactory::create(
-			isset( $_SERVER['SERVER_SOFTWARE'] )
-				? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) )
-				: '',
-			isset( $_SERVER['SERVER_PROTOCOL'] )
-				? sanitize_text_field( wp_unslash( $_SERVER['SERVER_PROTOCOL'] ) )
-				: ''
-		);
-		$checker = null;
-		$this->crawler = null;
+		$checker         = null;
+		$this->crawler   = null;
 		$this->generator = null;
 
 		if ( $this->server->get_name() === Apache::NAME ) {
@@ -100,9 +136,9 @@ class Main {
 		$this->process_post();
 
 		if ( $this->config->enabled ) {
-			$checker = new Output\Checker( $this->config );
+			$checker       = new Output\Checker( $this->config );
 			$this->crawler = new Crawler( $metrics );
-			$solver  = ProblemSolver\Enabled\Factory::create( $this->server, $checker );
+			$solver        = ProblemSolver\Enabled\Factory::create( $this->server, $checker );
 		} else {
 			$solver = ProblemSolver\Factory::create( $this->server );
 		}
@@ -113,18 +149,21 @@ class Main {
 			add_action( 'admin_menu', array( $this, 'maybe_generate_htaccess' ) );
 		}
 
-		add_action( 'admin_menu', fn() =>
-			( new Admin\Page(
-				$this->server,
-				$solver,
-				$checker,
-				$this->crawler,
-				$this->generator,
-				$this->writer,
-				$this->config,
-				$metrics,
-				$this->htaccess_just_generated
-			) )->init(),
+		add_action(
+			'admin_menu',
+			fn() => (
+				new Admin\Page(
+					$this->server,
+					$solver,
+					$checker,
+					$this->crawler,
+					$this->generator,
+					$this->writer,
+					$this->config,
+					$metrics,
+					$this->htaccess_just_generated
+				)
+			)->init(),
 			20
 		);
 	}
@@ -204,7 +243,10 @@ class Main {
 		$site_resources = $this->crawler->crawl();
 
 		$this->config->htaccess_generated = $this->writer->write( $this->generator->get_text( $site_resources ) );
-		$this->config->test_page = $site_resources->get_pages()[0]->get_url();
+		$this->config->test_page          = $site_resources->get_pages()[0]->get_url();
+
+		$this->config->htaccess_needs_regeneration = false;
+
 		Config\Factory::save( $this->config );
 
 		$this->htaccess_just_generated = true;

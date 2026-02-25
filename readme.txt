@@ -4,7 +4,7 @@ Tags: performance
 Requires at least: 6.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://http-103.com/
@@ -57,3 +57,6 @@ It might, but we haven't tested them (yet).
 
 = 1.0.2 =
 * Fixed a problem when regenerating .htaccess file.
+
+= 1.1.0 =
+* Detects and warns the user if the .htaccess file needs to be regenerated.

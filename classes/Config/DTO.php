@@ -1,5 +1,12 @@
 <?php
+/**
+ * Config DTO.
+ *
+ * @package HTTP 103
+ */
+
 namespace HTTP103\Config;
+
 
 /**
  * Configuration Data Transfer Object.
@@ -32,4 +39,11 @@ class DTO {
 	 * @var bool|null
 	 */
 	public ?bool $collect_metrics = false;
+
+	/**
+	 * Indicates if the .htaccess file requires regeneration.
+	 *
+	 * @var bool
+	 */
+	public bool $htaccess_needs_regeneration = false;
 }

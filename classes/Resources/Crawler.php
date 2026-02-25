@@ -1,4 +1,9 @@
 <?php
+/**
+ * Crawler class.
+ *
+ * @package HTTP 103
+ */
 
 namespace HTTP103\Resources;
 

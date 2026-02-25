@@ -13,7 +13,7 @@
  * Plugin URI: https://http-103.com/
  * Description: Improves the speed of your site by sending HTTP 103 Early Hints header.
  * Author: Ivan Čurdinjaković
- * Version: 1.0.2
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Requires at least: 6.8
  * License: GPLv2 or later
@@ -21,16 +21,19 @@
  * Text Domain: easy-http-103
  */
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 require_once 'vendor/autoload.php';
 
 use HTTP103\Main;
 
-const HTTP_103_FILE = __FILE__;
-define( 'HTTP_103_DIR', plugin_dir_url( __FILE__ ) );
+const HTTP103_FILE = __FILE__;
+define( 'HTTP103_DIR', plugin_dir_url( __FILE__ ) );
 
-register_activation_hook( HTTP_103_FILE, 'HTTP103\Performance\Metrics::create_database_table' );
-register_deactivation_hook( HTTP_103_FILE, 'HTTP103\Deactivation::deactivate' );
+register_activation_hook( HTTP103_FILE, 'HTTP103\Performance\Metrics::create_database_table' );
+register_deactivation_hook( HTTP103_FILE, 'HTTP103\Deactivation::deactivate' );
 
 add_action( 'init', fn() => ( new Main() )->init() );

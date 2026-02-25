@@ -1,4 +1,9 @@
 <?php
+/**
+ * Problem solver factory.
+ *
+ * @package HTTP 103
+ */
 
 namespace HTTP103\ProblemSolver;
 

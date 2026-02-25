@@ -1,4 +1,9 @@
 <?php
+/**
+ * Problem solved interface.
+ *
+ * @package http-103
+ */
 
 namespace HTTP103\ProblemSolver;
 

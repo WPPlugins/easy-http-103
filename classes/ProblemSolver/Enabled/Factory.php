@@ -1,4 +1,9 @@
 <?php
+/**
+ * Problem solver factory when HTTP 103 sending is enabled.
+ *
+ * @package http-103
+ */
 
 namespace HTTP103\ProblemSolver\Enabled;
 

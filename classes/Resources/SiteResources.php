@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class describing an array of PageResources. All the resources collected for the site.
+ *
+ * @package http-103
+ */
 
 namespace HTTP103\Resources;
 

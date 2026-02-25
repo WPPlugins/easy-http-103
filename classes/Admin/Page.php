@@ -94,6 +94,7 @@ class Page {
 	 * @param Writer|null         $writer    .htaccess Writer class or null.
 	 * @param Config\DTO          $config    Config instance.
 	 * @param Metrics             $metrics   Performance\Metrics instance.
+	 * @param bool                $htaccess_just_generated Has .htaccess been generated in this session.
 	 */
 	public function __construct(
 		ServerInterface $server,
@@ -106,14 +107,14 @@ class Page {
 		Metrics $metrics,
 		bool $htaccess_just_generated
 	) {
-		$this->server    = $server;
-		$this->solver    = $solver;
-		$this->checker   = $checker;
-		$this->crawler   = $crawler;
-		$this->generator = $generator;
-		$this->writer    = $writer;
-		$this->config    = $config;
-		$this->metrics   = $metrics;
+		$this->server                  = $server;
+		$this->solver                  = $solver;
+		$this->checker                 = $checker;
+		$this->crawler                 = $crawler;
+		$this->generator               = $generator;
+		$this->writer                  = $writer;
+		$this->config                  = $config;
+		$this->metrics                 = $metrics;
 		$this->htaccess_just_generated = $htaccess_just_generated;
 	}
 

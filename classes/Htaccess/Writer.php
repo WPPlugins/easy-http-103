@@ -1,4 +1,9 @@
 <?php
+/**
+ * .htaccess writer class.
+ *
+ * @package http-103
+ */
 
 namespace HTTP103\Htaccess;
 

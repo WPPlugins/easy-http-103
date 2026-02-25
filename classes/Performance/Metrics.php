@@ -63,9 +63,9 @@ class Metrics {
 	public static function enqueue_script(): void {
 		wp_enqueue_script(
 			'http_103_performance',
-			HTTP_103_DIR . 'assets/easy_http_103_performance.js',
+			HTTP103_DIR . 'assets/easy_http_103_performance.js',
 			array( 'wp-util' ),
-			get_plugin_data( HTTP_103_FILE )['Version'],
+			get_plugin_data( HTTP103_FILE )['Version'],
 			false
 		);
 		wp_localize_script(
@@ -115,7 +115,7 @@ class Metrics {
 	}
 
 	/**
-	 * Get the performance stats from database.
+	 * Get the performance stats from the database.
 	 */
 	public function get_performance_stats(): stdClass {
 		$stats = wp_cache_get( 'performance_stats', 'http_103' );

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Describes an unknown server.
+ *
+ * @package HTTP 103
+ */
 
 namespace HTTP103\Server;
 
@@ -19,7 +24,7 @@ class Unknown implements ServerInterface {
 	 * @param string $server $_SERVER['SERVER_SOFTWARE'] contents.
 	 * @param string $protocol $_SERVER['SERVER_PROTOCOL'] contents.
 	 */
-	public function __construct( string $server='', string $protocol='' ) {
+	public function __construct( string $server = '', string $protocol = '' ) {
 		$this->protocol = $protocol;
 	}
 
