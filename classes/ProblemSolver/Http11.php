@@ -10,7 +10,7 @@ namespace HTTP103\ProblemSolver;
 /**
  * Problem solved for Apache & HTTP 1.1.
  */
-class ApacheHttp11 implements ProblemSolved {
+class Http11 implements ProblemSolved {
 
 	/**
 	 * Returns advice for this problem.

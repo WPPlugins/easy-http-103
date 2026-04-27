@@ -16,6 +16,11 @@
       "HTTP103\\": ["classes"]
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "HTTP103\\Tests\\": ["tests"]
+    }
+  },
   "config": {
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true

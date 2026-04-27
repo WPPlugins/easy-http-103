@@ -6,6 +6,8 @@
  * @var HTTP103\Admin\Page $this
  */
 
+use HTTP103\Server\Apache;
+
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -113,10 +115,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php wp_nonce_field( 'http_103_performance_admin', 'http_103_performance_admin' ); ?>
 					<?php if ( $this->config->enabled ) : ?>
 						<h2><?php esc_html_e( 'HTTP 103 Early Hints are enabled', 'easy-http-103' ); ?></h2>
+						<?php if ( $this->server->get_name() === Apache::NAME ) : ?>
 						<p>
 							<?php
 							printf(
-							// translators: Placeholders are for HTML.
+								// translators: Placeholders are for HTML.
 								esc_html__(
 									'If you have added more pages to your site, click the %1$sRegenerate .htaccess%2$s button to prepare early hints for these new pages.',
 									'easy-http-103'
@@ -126,25 +129,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 							)
 							?>
 						</p>
+						<?php endif; ?>
 						<button class="button button-secondary" name="button-enable" type="submit" value="0" onclick="this.props.disabled = true;">
 							<?php esc_html_e( 'Disable', 'easy-http-103' ); ?>
 						</button>
+						<?php if ( $this->server->get_name() === Apache::NAME ) : ?>
 						<button class="button button-primary" name="button-regenerate" type="submit" value="1" onclick="this.props.disabled = true;">
 							<?php esc_html_e( 'Regenerate .htaccess', 'easy-http-103' ); ?>
 						</button>
+						<?php endif; ?>
 					<?php else : ?>
 						<h2><?php esc_html_e( 'Enable HTTP 103 header sending', 'easy-http-103' ); ?></h2>
 						<p>
-							<?php
-							printf(
-								esc_html__(
-									"For your server configuration, the way we can enable HTTP 103 Early Hints is by writing the headers to the .htaccess file. When you press the %1\$sEnable%2\$s button, we'll analyze your sites' style and script resources and write the right configuration automatically.",
-									'easy-http-103'
-								),
-								'<strong>',
-								'</strong>'
-							)
-							?>
+							<?php echo wp_kses_post( $this->server->enablement_approach_text() ); ?>
 						</p>
 						<button class="button button-primary" name="button-enable" type="submit" value="1" onclick="this.props.disabled = true;">
 							<?php esc_html_e( 'Enable', 'easy-http-103' ); ?>

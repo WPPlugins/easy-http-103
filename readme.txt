@@ -4,7 +4,7 @@ Tags: performance
 Requires at least: 6.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://http-103.com/
@@ -16,10 +16,10 @@ If you want to enable your WordPress site to send HTTP 103 Early Hints header, y
 
 It will:
 1. Check if the server supports HTTP 103 Early Hints.
-2. If it does, the plugin will scan your site and prepare everything needed to send the header.
+2. If it does, the plugin will prepare everything needed to send the header.
 
-Right now, this plugin only supports recent versions of Apache web server - 2.4.58 and newer. We are working on
-supporting other web servers (Nginx and FrankenPHP are on our roadmap for the near future).
+Right now, this plugin supports recent versions of Apache web server - 2.4.58 and newer, and FrankenPHP web server -
+v1.2 and newer.
 
 Also, your site needs to be served over HTTP/2 protocol. (If it's not, the browsers would ignore the header.)
 
@@ -39,9 +39,10 @@ along with this plugin. If not, see <https://www.gnu.org/licenses/>.
 
 == Frequently Asked Questions ==
 
-= What about support for web servers other than Apache? =
+= What about support for web servers other than Apache and FrankenPHP? =
 
-We are working on it.
+We are working on it. Nginx in the newest versions should support HTTP 103, but we are still trying to figure out an
+elegant way to communicate with it from PHP.
 
 = Does this plugin work on WP versions older than 6.8? =
 
@@ -60,3 +61,7 @@ It might, but we haven't tested them (yet).
 
 = 1.1.0 =
 * Detects and warns the user if the .htaccess file needs to be regenerated.
+
+= 1.2.0 =
+* Wizard is now aware of nginx, but there is still no elegant way to support it.
+* Added FrankenPHP support. This is actually the web server that has the best support for sending HTTP 103 headings.

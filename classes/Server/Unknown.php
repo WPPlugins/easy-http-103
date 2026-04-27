@@ -83,4 +83,8 @@ class Unknown implements ServerInterface {
 	public function is_good_protocol(): bool {
 		return false;
 	}
+
+	public function enablement_approach_text(): string {
+		return '';
+	}
 }

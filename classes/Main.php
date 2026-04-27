@@ -9,10 +9,12 @@ namespace HTTP103;
 
 use HTTP103\Htaccess\Generator;
 use HTTP103\Htaccess\Writer;
-use HTTP103\Resources\Crawler;
-use HTTP103\Server\Apache;
-use HTTP103\Server\ServerFactory;
 use HTTP103\Performance\Metrics;
+use HTTP103\Resources\Crawler;
+use HTTP103\Resources\Watcher;
+use HTTP103\Server\Apache;
+use HTTP103\Server\FrankenPHP;
+use HTTP103\Server\ServerFactory;
 use HTTP103\Server\ServerInterface;
 
 /**
@@ -113,6 +115,20 @@ class Main {
 
 		if ( $this->config->collect_metrics ) {
 			add_action( 'wp_enqueue_scripts', 'HTTP103\Performance\Metrics::enqueue_script' );
+		}
+
+		if ( $this->server->get_name() === FrankenPHP::NAME && $this->config->enabled ) {
+			// If we want to call send_103 earlier, we would need to add this action outside of this init block...
+			add_action( 'init', array( Watcher::class, 'send_103' ), 20 );
+			add_filter( 'style_loader_tag', array( Watcher::class, 'add_style' ), 10, 4 );
+			add_filter( 'script_loader_tag', array( Watcher::class, 'add_script' ), 10, 3 );
+			add_action( 'shutdown', array( Watcher::class, 'save_transient' ) );
+
+			// With FrankenPHP, every page should work, so just add homepage as test page if it's not already set.
+			if ( ! $this->config->test_page ) {
+				$this->config->test_page = '/';
+				Config\Factory::save( $this->config );
+			}
 		}
 
 		// The admin stuff below.
@@ -236,6 +252,10 @@ class Main {
 	 * If needed, generates .htaccess file.
 	 */
 	public function maybe_generate_htaccess(): void {
+		if ( ! isset( $this->server ) || $this->server->get_name() !== Apache::NAME ) {
+			return;
+		}
+
 		if ( $this->config->htaccess_generated ) {
 			return;
 		}

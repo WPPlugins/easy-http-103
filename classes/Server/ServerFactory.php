@@ -21,6 +21,10 @@ class ServerFactory {
 		switch ( explode( '/', $server )[0] ) {
 			case 'Apache':
 				return new Apache( $server, $protocol );
+			case 'nginx':
+				return new Nginx( $server, $protocol );
+			case 'FrankenPHP':
+				return new FrankenPHP( $server, $protocol );
 			default:
 				return new Unknown( '', $protocol );
 		}

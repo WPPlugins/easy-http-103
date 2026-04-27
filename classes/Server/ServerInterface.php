@@ -55,4 +55,9 @@ interface ServerInterface {
 	 * Is the HTTP protocol good?
 	 */
 	public function is_good_protocol(): bool;
+
+	/**
+	 * Text describing how the plugin will enable HTTP 103 for the specific server.
+	 */
+	public function enablement_approach_text(): string;
 }

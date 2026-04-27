@@ -10,33 +10,8 @@ namespace HTTP103\Server;
 /**
  * Describes Apache server.
  */
-class Apache implements ServerInterface {
+class Apache extends ServerAbstract implements ServerInterface {
 	public const NAME = 'Apache';
-
-	/**
-	 * Contains server string passed to this class in constructor.
-	 *
-	 * @var string
-	 */
-	private string $server;
-
-	/**
-	 * Contains HTTP protocol passed to this class in constructor.
-	 *
-	 * @var string
-	 */
-	private string $protocol;
-
-	/**
-	 * Constructor.
-	 *
-	 * @param string $server $_SERVER['SERVER_SOFTWARE'] contents.
-	 * @param string $protocol $_SERVER['SERVER_PROTOCOL'] contents.
-	 */
-	public function __construct( string $server = '', string $protocol = '' ) {
-		$this->server   = $server;
-		$this->protocol = $protocol;
-	}
 
 	/**
 	 * It's Apache.
@@ -88,20 +63,6 @@ class Apache implements ServerInterface {
 	}
 
 	/**
-	 * HTTP protocol.
-	 */
-	public function get_protocol(): string {
-		return $this->protocol;
-	}
-
-	/**
-	 * PHP SAPI.
-	 */
-	public function get_php_sapi(): string {
-		return php_sapi_name();
-	}
-
-	/**
 	 * Is the Apache version good? (On production environments, this is often unavailable, so in that case return null.)
 	 */
 	public function is_version_good(): ?bool {
@@ -112,29 +73,6 @@ class Apache implements ServerInterface {
 		}
 
 		return version_compare( $version, '2.4.57', '>' );
-	}
-
-	/**
-	 * Is everything ready?
-	 */
-	public function is_ready(): bool {
-		return $this->is_good_protocol()
-			&& ( $this->is_version_good() !== false )
-			&& $this->is_good_php_sapi();
-	}
-
-	/**
-	 * Is PHP SAPI good? (Is it FPM?)
-	 */
-	public function is_good_php_sapi(): bool {
-		return php_sapi_name() === 'fpm-fcgi';
-	}
-
-	/**
-	 * Is HTTP protocol good?
-	 */
-	public function is_good_protocol(): bool {
-		return $this->get_protocol() === 'HTTP/2.0';
 	}
 
 	/**
@@ -155,5 +93,19 @@ class Apache implements ServerInterface {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Text describing how the plugin will enable HTTP 103 for the specific server.
+	 */
+	public function enablement_approach_text(): string {
+		return sprintf(
+			esc_html__(
+				"For your server configuration, the way we can enable HTTP 103 Early Hints is by writing the headers to the .htaccess file. When you press the %1\$sEnable%2\$s button, we'll analyze your sites' style and script resources and write the right configuration automatically.",
+				'easy-http-103'
+			),
+			'<strong>',
+			'</strong>'
+		);
 	}
 }

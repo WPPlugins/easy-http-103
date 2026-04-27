@@ -23,14 +23,21 @@ class Factory {
 			return new NoProblem();
 		}
 
+		if ( $server->get_protocol() === 'HTTP/1.1' ) {
+			return new Http11();
+		}
+
 		if ( $server->get_name() === 'Apache' ) {
 			if ( $server->is_version_good() === false ) {
 				return new ApacheLowVersion();
 			}
+		}
 
-			if ( $server->get_protocol() === 'HTTP/1.1' ) {
-				return new ApacheHttp11();
+		if ( $server->get_name() === 'nginx' ) {
+			if ( $server->is_version_good() === false ) {
+				return new NginxLowVersion();
 			}
+			return new Nginx();
 		}
 
 		return new Unknown();
