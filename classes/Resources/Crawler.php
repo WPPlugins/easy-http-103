@@ -8,6 +8,7 @@
 namespace HTTP103\Resources;
 
 use DOMDocument;
+use DOMElement;
 use DOMXPath;
 use HTTP103\Performance\Metrics;
 use WP_Post;
@@ -70,10 +71,17 @@ class Crawler {
 			$xpath       = new DOMXPath( $dom );
 			$stylesheets = $xpath->query( '//link[@rel="stylesheet"][@href]' );
 
-			foreach ( $stylesheets as $key => $stylesheet ) {
-				$page_resources->set_resource( 'style', $stylesheet->getAttribute( 'href' ) );
-				if ( $key >= $link_budget ) {
-					break;
+			if ( is_iterable( $stylesheets ) ) {
+				foreach ( $stylesheets as $key => $stylesheet ) {
+					if ( ! ( $stylesheet instanceof DOMElement ) ) {
+						continue;
+					}
+
+					$page_resources->set_resource( 'style', $stylesheet->getAttribute( 'href' ) );
+
+					if ( $key >= $link_budget ) {
+						break;
+					}
 				}
 			}
 
@@ -81,11 +89,17 @@ class Crawler {
 			if ( $stylesheet_count < $link_budget ) {
 				$scripts = $xpath->query( '//script[@src]' );
 
-				foreach ( $scripts as $key => $script ) {
-					$page_resources->set_resource( 'script', $script->getAttribute( 'src' ) );
+				if ( is_iterable( $scripts ) ) {
+					foreach ( $scripts as $key => $script ) {
+						if ( ! ( $script instanceof DOMElement ) ) {
+							continue;
+						}
 
-					if ( $key + $stylesheet_count >= $link_budget ) {
-						break;
+						$page_resources->set_resource( 'script', $script->getAttribute( 'src' ) );
+
+						if ( $key + $stylesheet_count >= $link_budget ) {
+							break;
+						}
 					}
 				}
 			}
@@ -168,6 +182,6 @@ class Crawler {
 		$condition_budget = count( $urls ) * 2;
 
 		// Link budget is the remaining line budget after condition budget is subtracted divided by the number of pages.
-		return floor( ( self::LINE_BUDGET - $condition_budget ) / count( $urls ) );
+		return intval( floor( ( self::LINE_BUDGET - $condition_budget ) / count( $urls ) ) );
 	}
 }

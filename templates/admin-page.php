@@ -57,7 +57,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				printf(
 					// translators: Server name. Placeholders are for the name and checkmark.
 					esc_html__( 'Server: %1$s %2$s', 'easy-http-103' ),
-					esc_html( $this->server->get_name() ),
+					esc_html( $this->get_server()->get_name() ),
 					wp_kses_post( $this->render_is_known_server() )
 				)
 				?>
@@ -67,7 +67,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				printf(
 					// translators: Server version. Placeholders are for the name and checkmark.
 					esc_html__( 'Server version: %1$s %2$s', 'easy-http-103' ),
-					esc_html( $this->server->get_version() ),
+					esc_html( $this->get_server()->get_version() ),
 					wp_kses_post( $this->render_is_server_version_good() )
 				)
 				?>
@@ -77,7 +77,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				printf(
 					// translators: HTTP protocol version. Placeholders are for the version and checkmark.
 					esc_html__( 'HTTP protocol: %1$s %2$s', 'easy-http-103' ),
-					esc_html( $this->server->get_protocol() ),
+					esc_html( $this->get_server()->get_protocol() ),
 					wp_kses_post( $this->render_is_good_protocol() )
 				)
 				?>
@@ -87,12 +87,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 				printf(
 					// translators: PHP SAPI version. Placeholders are for the version and checkmark.
 					esc_html__( 'PHP SAPI: %1$s %2$s', 'easy-http-103' ),
-					esc_html( $this->server->get_php_sapi() ),
+					esc_html( $this->get_server()->get_php_sapi() ),
 					wp_kses_post( $this->render_is_good_php_sapi() )
 				)
 				?>
 			</p>
-			<?php if ( $this->checker ) : ?>
+			<?php if ( $this->get_checker() ) : ?>
 				<p>
 					<?php
 					printf(
@@ -110,12 +110,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="cards-row">
 		<!-- HTTP 103 sending enabling or problem solver -->
 		<div class="card">
-			<?php if ( $this->server->is_ready() ) : ?>
+			<?php if ( $this->get_server()->is_ready() ) : ?>
 				<form name="enable" method="post" action="">
 					<?php wp_nonce_field( 'http_103_performance_admin', 'http_103_performance_admin' ); ?>
-					<?php if ( $this->config->enabled ) : ?>
+					<?php if ( $this->get_config()->enabled ) : ?>
 						<h2><?php esc_html_e( 'HTTP 103 Early Hints are enabled', 'easy-http-103' ); ?></h2>
-						<?php if ( $this->server->get_name() === Apache::NAME ) : ?>
+						<?php if ( $this->get_server()->get_name() === Apache::NAME ) : ?>
 						<p>
 							<?php
 							printf(
@@ -133,7 +133,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<button class="button button-secondary" name="button-enable" type="submit" value="0" onclick="this.props.disabled = true;">
 							<?php esc_html_e( 'Disable', 'easy-http-103' ); ?>
 						</button>
-						<?php if ( $this->server->get_name() === Apache::NAME ) : ?>
+						<?php if ( $this->get_server()->get_name() === Apache::NAME ) : ?>
 						<button class="button button-primary" name="button-regenerate" type="submit" value="1" onclick="this.props.disabled = true;">
 							<?php esc_html_e( 'Regenerate .htaccess', 'easy-http-103' ); ?>
 						</button>
@@ -141,7 +141,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php else : ?>
 						<h2><?php esc_html_e( 'Enable HTTP 103 header sending', 'easy-http-103' ); ?></h2>
 						<p>
-							<?php echo wp_kses_post( $this->server->enablement_approach_text() ); ?>
+							<?php echo wp_kses_post( $this->get_server()->enablement_approach_text() ); ?>
 						</p>
 						<button class="button button-primary" name="button-enable" type="submit" value="1" onclick="this.props.disabled = true;">
 							<?php esc_html_e( 'Enable', 'easy-http-103' ); ?>
@@ -159,7 +159,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="card">
 			<form name="metrics" method="post" action="">
 				<?php wp_nonce_field( 'http_103_performance_admin', 'http_103_performance_admin' ); ?>
-				<?php if ( $this->config->collect_metrics ) : ?>
+				<?php if ( $this->get_config()->collect_metrics ) : ?>
 					<h2><?php esc_html_e( 'Metrics collection is enabled', 'easy-http-103' ); ?></h2>
 					<p>
 						<?php
@@ -263,7 +263,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 
 	<!-- 3rd cards row -->
-	<?php if ( $this->config->enabled && ! $this->checker->is_http_103_sent() ) : ?>
+	<?php if ( $this->get_config()->enabled && ! $this->get_checker()->is_http_103_sent() ) : ?>
 		<div class="cards-row">
 			<!-- After enablement problem solver -->
 			<div class="card">
@@ -273,26 +273,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	<?php endif; ?>
 
-	<!-- .htaccess generated notice -->
+	<!-- .htaccess generated (or not) notice -->
 	<?php if ( $this->htaccess_just_generated ) : ?>
-		<div class="notice notice-success is-dismissible">
-			<p><strong><?php esc_html_e( 'Write to .htaccess:', 'easy-http-103' ); ?></strong></p>
-			<p>
-				<?php
-				printf(
-				// translators: placeholders are for the numbers.
-					esc_html__( 'Total pages processed: %1$d out of %2$d.', 'easy-http-103' ),
-					absint( $this->crawler->crawl()->count() ),
-					absint( $this->crawler->get_total_frontend_pages() )
-				);
-				?>
-			</p>
-			<p><?php esc_html_e( 'Write to .htaccess successful!', 'easy-http-103' ); ?></p>
-		</div>
+		<?php if ( $this->get_config()->htaccess_generated ) : ?>
+			<div class="notice notice-success is-dismissible">
+				<p><strong><?php esc_html_e( 'Write to .htaccess:', 'easy-http-103' ); ?></strong></p>
+				<p>
+					<?php
+					printf(
+					// translators: placeholders are for the numbers.
+						esc_html__( 'Total pages processed: %1$d out of %2$d.', 'easy-http-103' ),
+						absint( $this->get_crawler()->crawl()->count() ),
+						absint( $this->get_crawler()->get_total_frontend_pages() )
+					);
+					?>
+				</p>
+				<p><?php esc_html_e( 'Write to .htaccess successful!', 'easy-http-103' ); ?></p>
+			</div>
+		<?php else : ?>
+			<div class="notice notice-error is-dismissible">
+				<p><strong><?php esc_html_e( 'Write to .htaccess:', 'easy-http-103' ); ?></strong></p>
+				<p><?php esc_html_e( 'Write to .htaccess failed! Please check filesystem permissions and try again.', 'easy-http-103' ); ?></p>
+			</div>
+		<?php endif; ?>
 	<?php endif; ?>
 
 	<!-- .htaccess needs to be regenerated notice -->
-	<?php if ( $this->config->htaccess_needs_regeneration ) : ?>
+	<?php if ( $this->get_config()->htaccess_needs_regeneration ) : ?>
 		<div class="notice notice-warning is-dismissible">
 			<p>
 				<?php

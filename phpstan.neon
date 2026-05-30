@@ -1,0 +1,17 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+    - vendor/phpstan/phpstan-mockery/extension.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+
+parameters:
+    level: 5
+    paths:
+        - classes
+        - tests
+        - templates
+        - easy-http-103.php
+
+    bootstrapFiles:
+        - vendor/autoload.php
+        - phpstan-bootstrap.php

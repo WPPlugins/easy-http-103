@@ -2,9 +2,9 @@
 Contributors: icurdinj
 Tags: performance
 Requires at least: 6.8
-Tested up to: 6.9
-Requires PHP: 7.4
-Stable tag: 1.2.0
+Tested up to: 7.0
+Requires PHP: 8.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://http-103.com/
@@ -65,3 +65,8 @@ It might, but we haven't tested them (yet).
 = 1.2.0 =
 * Wizard is now aware of nginx, but there is still no elegant way to support it.
 * Added FrankenPHP support. This is actually the web server that has the best support for sending HTTP 103 headings.
+
+= 1.2.1 =
+* Increased PHP requirement from 7.4 to 8.0.
+* Better error handling when the .htaccess file is not writable.
+* Introduced PHPStan code quality tool.

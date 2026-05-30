@@ -66,7 +66,7 @@ class Main {
 	/**
 	 * Initialize the plugin.
 	 */
-	public function init() {
+	public function init(): void {
 		$this->config = Config\Factory::get();
 		$metrics      = new Metrics( $this->config );
 		$this->server = ServerFactory::create(
@@ -94,6 +94,7 @@ class Main {
 		) {
 			add_action(
 				'transition_post_status',
+				// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 				function ( $new_status, $old_status, $post ): void {
 					if (
 						'publish' === $new_status
@@ -173,8 +174,6 @@ class Main {
 					$solver,
 					$checker,
 					$this->crawler,
-					$this->generator,
-					$this->writer,
 					$this->config,
 					$metrics,
 					$this->htaccess_just_generated
@@ -187,7 +186,8 @@ class Main {
 	/**
 	 * Add action links to the "Plugins" page.
 	 *
-	 * @param array $actions Actions.
+	 * @param array<string, string> $actions Actions.
+	 * @return array<string, string>
 	 */
 	public function filter_plugin_action_links( $actions ): array {
 		return array_merge(

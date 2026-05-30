@@ -23,7 +23,10 @@ class Watcher {
 	/**
 	 * Contains hints data collected on the page.
 	 *
-	 * @var array
+	 * @var array<string, array{
+	 *     href: string,
+	 *     as: string,
+	 * }>
 	 */
 	private static array $hints = array();
 
@@ -36,7 +39,7 @@ class Watcher {
 	 * @param string $media  The stylesheet's media attribute.
 	 * @return string
 	 */
-	public static function add_style( $html, $handle, $href, $media ) {
+	public static function add_style( $html, $handle, $href, $media ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 		if ( ! $href ) {
 			return $html;
 		}

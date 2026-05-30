@@ -7,8 +7,6 @@
 
 namespace HTTP103\Admin;
 
-use HTTP103\Htaccess\Generator;
-use HTTP103\Htaccess\Writer;
 use HTTP103\Output;
 use HTTP103\Performance\Metrics;
 use HTTP103\ProblemSolver\ProblemSolved;
@@ -49,20 +47,6 @@ class Page {
 	private ?Crawler $crawler;
 
 	/**
-	 * .htaccess Generator instance or null.
-	 *
-	 * @var Generator|null $generator
-	 */
-	private ?Generator $generator;
-
-	/**
-	 * .htaccess Writer class or null.
-	 *
-	 * @var Writer|null $writer
-	 */
-	private ?Writer $writer;
-
-	/**
 	 * Config instance.
 	 *
 	 * @var Config\DTO $config
@@ -90,8 +74,6 @@ class Page {
 	 * @param ProblemSolved       $solver    Instance of a class implementing ProblemSolved interface.
 	 * @param Output\Checker|null $checker   Output checker instance or null.
 	 * @param Crawler|null        $crawler   Crawler instance or null.
-	 * @param Generator|null      $generator .htaccess Generator instance or null.
-	 * @param Writer|null         $writer    .htaccess Writer class or null.
 	 * @param Config\DTO          $config    Config instance.
 	 * @param Metrics             $metrics   Performance\Metrics instance.
 	 * @param bool                $htaccess_just_generated Has .htaccess been generated in this session.
@@ -101,8 +83,6 @@ class Page {
 		ProblemSolved $solver,
 		?Output\Checker $checker,
 		?Crawler $crawler,
-		?Generator $generator,
-		?Writer $writer,
 		Config\DTO $config,
 		Metrics $metrics,
 		bool $htaccess_just_generated
@@ -111,8 +91,6 @@ class Page {
 		$this->solver                  = $solver;
 		$this->checker                 = $checker;
 		$this->crawler                 = $crawler;
-		$this->generator               = $generator;
-		$this->writer                  = $writer;
 		$this->config                  = $config;
 		$this->metrics                 = $metrics;
 		$this->htaccess_just_generated = $htaccess_just_generated;
@@ -265,5 +243,33 @@ class Page {
 	 */
 	public function get_count_enabled(): int {
 		return $this->metrics->get_performance_stats()->count_enabled;
+	}
+
+	/**
+	 * Retrieves the server instance.
+	 */
+	public function get_server(): ServerInterface {
+		return $this->server;
+	}
+
+	/**
+	 * Retrieves the checker instance.
+	 */
+	public function get_checker(): ?Output\Checker {
+		return $this->checker;
+	}
+
+	/**
+	 * Retrieves the configuration object.
+	 */
+	public function get_config(): Config\DTO {
+		return $this->config;
+	}
+
+	/**
+	 * Retrieves the crawler instance.
+	 */
+	public function get_crawler(): ?Crawler {
+		return $this->crawler;
 	}
 }

@@ -20,7 +20,7 @@ class Factory {
 
 		// In case the stored data is incomplete, fill missing properties with defaults.
 		// E.g.: new properties added in an update.
-		foreach ( $dto as $property => $value ) {
+		foreach ( get_object_vars( $dto ) as $property => $value ) {
 			if ( ! property_exists( $config, $property ) ) {
 				$config->$property = $value;
 			}

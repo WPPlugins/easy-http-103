@@ -7,7 +7,6 @@
 
 namespace HTTP103\Config;
 
-
 /**
  * Configuration Data Transfer Object.
  */

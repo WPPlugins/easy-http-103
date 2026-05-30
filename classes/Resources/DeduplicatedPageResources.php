@@ -44,7 +44,7 @@ class DeduplicatedPageResources extends PageResources {
 	 *
 	 * @param PageResource[] $resources Array of resources.
 	 */
-	public function set_resources( array $resources ) {
+	public function set_resources( array $resources ): DeduplicatedPageResources {
 		$this->resources = $resources;
 
 		return $this;
