@@ -72,16 +72,24 @@ class Crawler {
 			$stylesheets = $xpath->query( '//link[@rel="stylesheet"][@href]' );
 
 			if ( is_iterable( $stylesheets ) ) {
-				foreach ( $stylesheets as $key => $stylesheet ) {
+				$stylesheet_index = 0;
+				foreach ( $stylesheets as $stylesheet ) {
 					if ( ! ( $stylesheet instanceof DOMElement ) ) {
 						continue;
 					}
 
-					$page_resources->set_resource( 'style', $stylesheet->getAttribute( 'href' ) );
+					$href = $stylesheet->getAttribute( 'href' );
 
-					if ( $key >= $link_budget ) {
+					if ( $this->is_external_url( $href ) ) {
+						continue;
+					}
+
+					$page_resources->set_resource( Type::STYLE, $href );
+
+					if ( $stylesheet_index >= $link_budget ) {
 						break;
 					}
+					++$stylesheet_index;
 				}
 			}
 
@@ -90,16 +98,24 @@ class Crawler {
 				$scripts = $xpath->query( '//script[@src]' );
 
 				if ( is_iterable( $scripts ) ) {
-					foreach ( $scripts as $key => $script ) {
+					$script_index = 0;
+					foreach ( $scripts as $script ) {
 						if ( ! ( $script instanceof DOMElement ) ) {
 							continue;
 						}
 
-						$page_resources->set_resource( 'script', $script->getAttribute( 'src' ) );
+						$src = $script->getAttribute( 'src' );
 
-						if ( $key + $stylesheet_count >= $link_budget ) {
+						if ( $this->is_external_url( $src ) ) {
+							continue;
+						}
+
+						$page_resources->set_resource( Type::SCRIPT, $src );
+
+						if ( $script_index + $stylesheet_count >= $link_budget ) {
 							break;
 						}
+						++$script_index;
 					}
 				}
 			}
@@ -169,6 +185,23 @@ class Crawler {
 	 */
 	private function get_all_frontend_page_urls(): array {
 		return array_map( fn( $page ) => get_permalink( $page ), $this->get_all_frontend_pages() );
+	}
+
+	/**
+	 * Checks if a URL points to an external domain.
+	 *
+	 * @param string $url URL to check.
+	 */
+	private function is_external_url( string $url ): bool {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+
+		if ( empty( $host ) ) {
+			return false;
+		}
+
+		$site_host = wp_parse_url( home_url(), PHP_URL_HOST );
+
+		return $host !== $site_host;
 	}
 
 	/**

@@ -15,7 +15,13 @@ class Factory {
 	 * Load & get config object.
 	 */
 	public static function get(): DTO {
-		$dto    = new DTO();
+		$dto = new DTO();
+
+		/**
+		 * It's always of the type HTTP103\Config\DTO.
+		 *
+		 * @var DTO $config
+		 */
 		$config = get_option( 'http_103_config', $dto );
 
 		// In case the stored data is incomplete, fill missing properties with defaults.

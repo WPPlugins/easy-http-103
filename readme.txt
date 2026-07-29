@@ -3,8 +3,8 @@ Contributors: icurdinj
 Tags: performance
 Requires at least: 6.8
 Tested up to: 7.0
-Requires PHP: 8.0
-Stable tag: 1.2.1
+Requires PHP: 8.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://http-103.com/
@@ -70,3 +70,8 @@ It might, but we haven't tested them (yet).
 * Increased PHP requirement from 7.4 to 8.0.
 * Better error handling when the .htaccess file is not writable.
 * Introduced PHPStan code quality tool.
+
+= 1.2.2 =
+* Not including outside links for early hints.
+* Increased PHP requirement from 8.0 to 8.1.
+* PHPStan level 8 cleared.

@@ -47,7 +47,7 @@ abstract class ServerAbstract implements ServerInterface {
 	 * PHP SAPI.
 	 */
 	public function get_php_sapi(): string {
-		return php_sapi_name();
+		return (string) php_sapi_name();
 	}
 
 	/**

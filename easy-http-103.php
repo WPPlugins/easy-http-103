@@ -1,24 +1,18 @@
 <?php
 /**
- * Main plugin file for Easy HTTP 103.
- *
- * @package http-103
- * @wordpress-plugin
- */
-
-/**
- * Easy HTTP 103
- *
  * Plugin Name: Easy HTTP 103
  * Plugin URI: https://http-103.com/
  * Description: Improves the speed of your site by sending HTTP 103 Early Hints header.
  * Author: Ivan Čurdinjaković
- * Version: 1.2.1
- * Requires PHP: 8.0
+ * Version: 1.2.2
+ * Requires PHP: 8.1
  * Requires at least: 6.8
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: easy-http-103
+ *
+ * @package http-103
+ * @wordpress-plugin
  */
 
 // Exit if accessed directly.

@@ -12,11 +12,11 @@ namespace HTTP103\Resources;
  */
 class PageResource implements HasURL {
 	/**
-	 * If PHP 7.4 supported enums, this would be an enum. Can either be 'style' or 'script'.
+	 * Type of resource. Can either be style or script.
 	 *
-	 * @var string
+	 * @var Type
 	 */
-	private string $type;
+	private Type $type;
 
 	/**
 	 * URL of the resource.
@@ -28,10 +28,10 @@ class PageResource implements HasURL {
 	/**
 	 * Constructor.
 	 *
-	 * @param string $type Type of resource.
-	 * @param string $url URL of resource.
+	 * @param Type   $type Type of resource.
+	 * @param string $url  URL of resource.
 	 */
-	public function __construct( string $type, string $url ) {
+	public function __construct( Type $type, string $url ) {
 		$this->type = $type;
 		$this->url  = $url;
 	}
@@ -40,7 +40,7 @@ class PageResource implements HasURL {
 	 * Type getter.
 	 */
 	public function get_type(): string {
-		return $this->type;
+		return $this->type->value;
 	}
 
 	/**

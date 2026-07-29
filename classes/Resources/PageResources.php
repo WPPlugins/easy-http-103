@@ -44,10 +44,10 @@ class PageResources implements HasURL {
 	/**
 	 * Resource setter.
 	 *
-	 * @param string $type Type of resource.
-	 * @param string $url URL of resource.
+	 * @param Type   $type Type of resource.
+	 * @param string $url  URL of resource.
 	 */
-	public function set_resource( string $type, string $url ): PageResources {
+	public function set_resource( Type $type, string $url ): PageResources {
 		$this->resources[] = new PageResource( $type, $url );
 
 		return $this;

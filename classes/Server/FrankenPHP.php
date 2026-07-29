@@ -25,7 +25,7 @@ class FrankenPHP extends ServerAbstract implements ServerInterface {
 	 */
 	public function get_version(): string {
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec
-		$franken_version = explode( ' ', exec( 'frankenphp -v' ) );
+		$franken_version = explode( ' ', (string) exec( 'frankenphp -v' ) );
 
 		if ( array_key_exists( 1, $franken_version ) ) {
 			return $franken_version[1];

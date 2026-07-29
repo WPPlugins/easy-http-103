@@ -186,7 +186,7 @@ class Page {
 	 * Render if the http 103 header has been successfully sent.
 	 */
 	public function render_is_header_sent(): string {
-		return $this->render_tri_state_icon( $this->checker->is_http_103_sent() );
+		return $this->render_tri_state_icon( $this->checker?->is_http_103_sent() );
 	}
 
 	/**

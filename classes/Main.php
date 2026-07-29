@@ -235,11 +235,15 @@ class Main {
 			$this->config->collect_metrics = boolval( $_POST['button-metrics'] );
 		}
 
-		if ( array_key_exists( 'button-enable', $_POST ) && ! boolval( $_POST['button-enable'] ) && $this->writer ) {
+		if (
+			array_key_exists( 'button-enable', $_POST )
+			&& ! boolval( $_POST['button-enable'] )
+			&& $this->writer instanceof Writer
+		) {
 			add_action(
 				'admin_init',
 				function () {
-					$this->writer->write( '' );
+					$this->writer?->write( '' );
 				}
 			);
 			$this->config->htaccess_generated = false;
@@ -257,6 +261,14 @@ class Main {
 		}
 
 		if ( $this->config->htaccess_generated ) {
+			return;
+		}
+
+		if (
+			! $this->crawler
+			|| ! $this->writer
+			|| ! $this->generator
+		) {
 			return;
 		}
 

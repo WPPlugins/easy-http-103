@@ -263,7 +263,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 
 	<!-- 3rd cards row -->
-	<?php if ( $this->get_config()->enabled && ! $this->get_checker()->is_http_103_sent() ) : ?>
+	<?php if ( $this->get_config()->enabled && ! $this->get_checker()?->is_http_103_sent() ) : ?>
 		<div class="cards-row">
 			<!-- After enablement problem solver -->
 			<div class="card">
@@ -283,8 +283,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 					printf(
 					// translators: placeholders are for the numbers.
 						esc_html__( 'Total pages processed: %1$d out of %2$d.', 'easy-http-103' ),
-						absint( $this->get_crawler()->crawl()->count() ),
-						absint( $this->get_crawler()->get_total_frontend_pages() )
+						absint( $this->get_crawler()?->crawl()->count() ),
+						absint( $this->get_crawler()?->get_total_frontend_pages() )
 					);
 					?>
 				</p>
