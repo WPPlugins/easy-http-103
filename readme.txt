@@ -1,13 +1,13 @@
 === Easy HTTP 103 ===
 Contributors: icurdinj
-Tags: performance
+Tags: performance, early-hints, http-103, optimization, speed
 Requires at least: 6.8
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Website: https://http-103.com/
+Website: https://wordpress.org/plugins/easy-http-103/
 
 Improves the speed of your site by sending HTTP 103 Early Hints header.
 
@@ -75,3 +75,6 @@ It might, but we haven't tested them (yet).
 * Not including outside links for early hints.
 * Increased PHP requirement from 8.0 to 8.1.
 * PHPStan level 8 cleared.
+
+= 1.2.3 =
+* Tested on WP 7.1.

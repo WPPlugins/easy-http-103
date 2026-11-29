@@ -4,7 +4,7 @@
  * Plugin URI: https://http-103.com/
  * Description: Improves the speed of your site by sending HTTP 103 Early Hints header.
  * Author: Ivan Čurdinjaković
- * Version: 1.2.2
+ * Version: 1.2.3
  * Requires PHP: 8.1
  * Requires at least: 6.8
  * License: GPLv2 or later
